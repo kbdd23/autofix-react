@@ -288,6 +288,8 @@ footer {
   padding: 9px 8px;
   font-size: 0.9rem;
   cursor: pointer;
+  overflow-wrap: break-word;
+  word-break: break-word;
 }
 
 .a11y-option:hover,
@@ -298,11 +300,7 @@ footer {
 
 /* === MODOS ACCESIBILIDAD === */
 .page-shell.texto-grande {
-  font-size: 120% !important;
-}
-
-.page-shell.texto-grande * {
-  font-size: 1.2em !important;
+  font-size: 158% !important;
 }
 
 .page-shell.alto-contraste {
@@ -354,13 +352,9 @@ footer {
 }
 
 .page-shell.contraste-texto {
-  font-size: 112%;
+  font-size: 158%;
   background-color: #ededed !important;
   color: #1f1f1f !important;
-}
-
-.page-shell.contraste-texto * {
-  font-size: 1.15em !important;
 }
 
 .page-shell.contraste-texto .hero-section,
