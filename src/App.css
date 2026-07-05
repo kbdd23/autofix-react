@@ -1,0 +1,407 @@
+/* === PALETA === */
+:root {
+  --color-fondo: #1f1f1f;
+  --color-fondo-secundario: #2c2c2c;
+  --color-navbar: #b71c1c;
+  --color-principal: #d32f2f;
+  --color-texto: #f0f0f0;
+  --color-muted: #bbb;
+}
+
+/* === GLOBAL === */
+body {
+  background-color: var(--color-fondo);
+  color: var(--color-texto);
+}
+
+.page-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.page-shell > main {
+  flex: 1;
+}
+
+/* === NAVBAR === */
+.navbar-autofix {
+  background-color: var(--color-navbar) !important;
+}
+
+/* === FOOTER === */
+footer {
+  background-color: #333;
+  padding: 20px;
+  color: var(--color-muted);
+  text-align: center;
+}
+
+/* === HERO === */
+.hero-section {
+  padding: 80px 20px;
+  background-color: var(--color-fondo-secundario);
+  text-align: center;
+}
+
+.hero-section h1 {
+  color: var(--color-principal);
+  margin-bottom: 20px;
+}
+
+/* === CARRUSEL === */
+.carousel-caption {
+  background-color: rgba(0, 0, 0, 0.6);
+  padding: 1rem;
+  border-radius: 10px;
+}
+
+/* === MARQUESINA DE MARCAS === */
+.marcas-scroll {
+  overflow: hidden;
+  position: relative;
+  width: 100%;
+}
+
+.marcas-track {
+  display: flex;
+  gap: 40px;
+  width: max-content;
+  animation: scrollMarcas 30s linear infinite;
+}
+
+.marcas-track img {
+  height: 60px;
+  object-fit: contain;
+  filter: grayscale(100%);
+  transition: filter 0.3s ease;
+}
+
+.marcas-track img:hover {
+  filter: grayscale(0%);
+}
+
+@keyframes scrollMarcas {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* === FORMULARIO TICKET === */
+.agenda-form label {
+  color: #000;
+}
+
+.agenda-form input,
+.agenda-form select,
+.agenda-form textarea {
+  border: 1px solid var(--color-navbar);
+  border-radius: 5px;
+  color: #000;
+  background-color: #fff;
+  padding: 0.5rem;
+}
+
+.agenda-form button[type="submit"] {
+  background-color: var(--color-navbar);
+  border: none;
+  color: #ffffff;
+  font-weight: 600;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.agenda-form button[type="submit"]:hover {
+  background-color: #880e0e;
+}
+
+/* === TICKET CARD (MisTickets) === */
+.ticket-card {
+  background-color: var(--color-fondo-secundario);
+  color: var(--color-texto);
+  border: 1px solid #444;
+}
+
+.ticket-card .card-header {
+  background-color: #333;
+  color: var(--color-texto);
+  border-bottom: 1px solid #444;
+}
+
+.ticket-card .card-body {
+  color: var(--color-texto);
+}
+
+.ticket-card .btn-outline-primary {
+  color: #ccc;
+  border-color: #ccc;
+}
+
+.ticket-card .btn-outline-primary:hover {
+  background-color: #999;
+  color: #fff;
+  border-color: #999;
+}
+
+.ticket-card .btn-outline-danger {
+  color: #ff5252;
+  border-color: #ff5252;
+}
+
+.ticket-card .btn-outline-danger:hover {
+  background-color: #ff5252;
+  color: #fff;
+}
+
+/* === STEP ANIMATION === */
+.form-step {
+  overflow: hidden;
+  max-height: 0;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: max-height 0.35s ease, opacity 0.35s ease, transform 0.35s ease;
+  margin-bottom: 0;
+}
+
+.form-step.step-visible {
+  max-height: 300px;
+  opacity: 1;
+  transform: translateY(0);
+  margin-bottom: 0.5rem;
+}
+
+/* === HORA GRID === */
+.hora-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+  gap: 8px;
+}
+
+.hora-btn {
+  padding: 10px 8px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  background: #fff;
+  color: #333;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.hora-btn:hover {
+  border-color: var(--color-navbar);
+  background: #ffeaea;
+}
+
+.hora-btn.hora-selected {
+  background: var(--color-navbar);
+  color: #fff;
+  border-color: var(--color-navbar);
+}
+
+.hora-btn.hora-ocupada {
+  background: #e0e0e0;
+  color: #aaa;
+  border-color: #ddd;
+  cursor: not-allowed;
+  text-decoration: line-through;
+}
+
+/* === BOTÓN SUBMIT === */
+.btn-submit {
+  font-weight: 700;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+.btn-submit.btn-disabled {
+  background-color: #6b1a1a;
+  color: #aa8888;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.btn-submit.btn-ready {
+  background-color: var(--color-navbar);
+  color: #fff;
+  cursor: pointer;
+}
+
+.btn-submit.btn-ready:hover {
+  background-color: #880e0e;
+}
+
+/* === WIDGET ACCESIBILIDAD === */
+.a11y-widget {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 2000;
+  width: min(92vw, 290px);
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.a11y-toggle {
+  cursor: pointer;
+  background: var(--color-navbar);
+  color: #ffffff;
+  border: 1px solid #f2b1b1;
+  border-radius: 999px;
+  padding: 10px 16px;
+  font-weight: 700;
+  text-align: center;
+  width: 100%;
+  font-size: 1rem;
+}
+
+.a11y-panel {
+  margin-top: 10px;
+  background: #2a2a2a;
+  color: #f5f5f5;
+  border: 1px solid #5a5a5a;
+  border-radius: 14px;
+  padding: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+.a11y-panel p {
+  margin: 0 0 10px 0;
+  font-size: 0.9rem;
+}
+
+.a11y-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.a11y-option {
+  display: inline-block;
+  text-decoration: none;
+  text-align: center;
+  background: #3a3a3a;
+  color: #f4f4f4;
+  border: 1px solid #666;
+  border-radius: 10px;
+  padding: 9px 8px;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.a11y-option:hover,
+.a11y-option:focus-visible {
+  border-color: #dd6f6f;
+  color: #ffdede;
+}
+
+/* === MODOS ACCESIBILIDAD === */
+.page-shell.texto-grande {
+  font-size: 120% !important;
+}
+
+.page-shell.texto-grande * {
+  font-size: 1.2em !important;
+}
+
+.page-shell.alto-contraste {
+  background-color: #ededed !important;
+  color: #1f1f1f !important;
+}
+
+.page-shell.alto-contraste .hero-section,
+.page-shell.alto-contraste .card,
+.page-shell.alto-contraste .ticket-card,
+.page-shell.alto-contraste .agenda-form {
+  background-color: #f6f6f6 !important;
+  color: #1f1f1f !important;
+}
+
+.page-shell.alto-contraste .ticket-card .card-header {
+  background-color: #e0e0e0 !important;
+  color: #1f1f1f !important;
+}
+
+.page-shell.alto-contraste .ticket-card .card-body {
+  color: #1f1f1f !important;
+}
+
+.page-shell.alto-contraste .navbar-autofix {
+  background-color: #d4d4d4 !important;
+}
+
+.page-shell.alto-contraste .navbar-autofix .navbar-brand,
+.page-shell.alto-contraste .navbar-autofix .navbar-brand strong,
+.page-shell.alto-contraste .navbar-autofix .nav-link {
+  color: #1f1f1f !important;
+}
+
+.page-shell.alto-contraste h1,
+.page-shell.alto-contraste h2 {
+  color: #c74646 !important;
+}
+
+.page-shell.alto-contraste .btn,
+.page-shell.alto-contraste .btn-danger {
+  background-color: #c74646 !important;
+  border-color: #c74646 !important;
+  color: #ffffff !important;
+}
+
+.page-shell.alto-contraste a {
+  color: #a62e2e !important;
+}
+
+.page-shell.contraste-texto {
+  font-size: 112%;
+  background-color: #ededed !important;
+  color: #1f1f1f !important;
+}
+
+.page-shell.contraste-texto * {
+  font-size: 1.15em !important;
+}
+
+.page-shell.contraste-texto .hero-section,
+.page-shell.contraste-texto .card,
+.page-shell.contraste-texto .ticket-card,
+.page-shell.contraste-texto .agenda-form {
+  background-color: #f6f6f6 !important;
+  color: #1f1f1f !important;
+}
+
+.page-shell.contraste-texto .ticket-card .card-header {
+  background-color: #e0e0e0 !important;
+  color: #1f1f1f !important;
+}
+
+.page-shell.contraste-texto .ticket-card .card-body {
+  color: #1f1f1f !important;
+}
+
+.page-shell.contraste-texto .navbar-autofix {
+  background-color: #d4d4d4 !important;
+}
+
+.page-shell.contraste-texto .navbar-autofix .navbar-brand,
+.page-shell.contraste-texto .navbar-autofix .navbar-brand strong,
+.page-shell.contraste-texto .navbar-autofix .nav-link {
+  color: #1f1f1f !important;
+}
+
+.page-shell.contraste-texto h1,
+.page-shell.contraste-texto h2 {
+  color: #c74646 !important;
+}
+
+.page-shell.contraste-texto .btn,
+.page-shell.contraste-texto .btn-danger {
+  background-color: #c74646 !important;
+  border-color: #c74646 !important;
+  color: #ffffff !important;
+}
+
+.page-shell.contraste-texto a {
+  color: #a62e2e !important;
+}
