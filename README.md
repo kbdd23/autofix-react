@@ -8,7 +8,9 @@
 [![Bootstrap](https://img.shields.io/badge/Bootstrap-5.3-7952B3?style=flat-square)](https://getbootstrap.com/)
 [![Oxlint](https://img.shields.io/badge/Oxlint-1-2B2B2B?style=flat-square)](https://oxc.rs/docs/guide/usage/linter)
 
-AutoFix es una aplicación web tipo SPA para agendar y administrar tickets de servicio de un taller mecánico. El flujo está pensado para invitados: no hay login ni backend, cada visitante recibe un identificador anónimo y sus tickets se guardan en el navegador con `localStorage`. Fue creado a partir del desafio de la asignatura de FrontEnd: crear persistencia local simulada.
+AutoFix es una aplicación web tipo SPA para agendar y administrar tickets de servicio de un taller mecánico. El flujo está pensado para invitados: no hay login ni backend, cada visitante recibe un identificador anónimo y sus tickets se guardan en el navegador con `localStorage`.
+
+**Fue creado a partir del desafio de la asignatura de FrontEnd: crear persistencia local simulada utilizando JS mediante el proyecto REACT pivoteado de una propuesta web HTML/CSS anterior.**
 
 ![Vista de inicio de AutoFix](docs/screenshots/01-home.png)
 
